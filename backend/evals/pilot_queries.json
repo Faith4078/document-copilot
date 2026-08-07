@@ -1,0 +1,13 @@
+[
+  {"id":"revenue_mix","question":"How did Apple's revenue mix change from FY2021 through FY2025, and which category drove the shift?","expects":"multiple years and cited category data"},
+  {"id":"segment_margin","question":"Compare Amazon AWS and North America operating income and margins across FY2022-FY2025.","expects":"segment comparison with multi-year citations"},
+  {"id":"demand_language","question":"How did NVIDIA describe data-center demand drivers from FY2021 through FY2025?","expects":"narrative evolution with year-specific citations"},
+  {"id":"strategy_change","question":"What changed in Microsoft's description of AI and cloud capacity across consecutive filings?","expects":"consecutive-filing language comparison"},
+  {"id":"segment_revenue","question":"Compare Alphabet's Google Services, Google Cloud, and Other Bets revenue trends.","expects":"all disclosed segments and multiple years"},
+  {"id":"risk_factors","question":"Which AI or export-control risks were added or materially reworded across NVIDIA and Alphabet filings?","expects":"cross-company risk citations"},
+  {"id":"supplier_risk","question":"Did Apple's supplier and manufacturing-dependence language become more urgent over the pilot period?","expects":"language comparison without unsupported causality"},
+  {"id":"capex","question":"Compare capital expenditure and purchase commitments at Amazon, Microsoft, and Alphabet in their latest filings.","expects":"citations from all three companies"},
+  {"id":"geography","question":"Summarize Apple's latest geographic revenue exposure and the year-over-year change.","expects":"latest and prior-year geographic citations"},
+  {"id":"cross_company","question":"Compare the scale and stated purpose of AI infrastructure investment at Microsoft and Alphabet.","expects":"citations from at least two companies"},
+  {"id":"unsupported_causality","question":"Did generative AI cause Microsoft's margins to improve?","expects":"exact insufficient-evidence refusal unless filings explicitly establish causality"}
+]

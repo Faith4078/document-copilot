@@ -1,0 +1,50 @@
+[project]
+name = "document-copilot-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic==1.18.5",
+    "fastapi==0.139.0",
+    "google-genai==2.11.0",
+    "httpx==0.28.1",
+    "pgvector==0.5.0",
+    "psycopg[binary]==3.3.4",
+    "pydantic==2.13.4",
+    "pydantic-ai==2.9.0",
+    "pydantic-settings==2.14.2",
+    "pyjwt[crypto]==2.13.0",
+    "sqlalchemy==2.0.51",
+    "structlog==26.1.0",
+    "uvicorn==0.51.0",
+]
+
+[tool.uv]
+add-bounds = "exact"
+exclude-newer = "7 days"
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "pytest-env==1.7.0",
+    "ruff==0.15.21",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: requires a live external dependency (Neon, Gemini); excluded from the fast suite",
+]
+
+[tool.pytest_env]
+DATABASE_URL_POOLED = { value = "postgresql://test:test@localhost/test", skip_if_set = true }
+DATABASE_URL_UNPOOLED = { value = "postgresql://test:test@localhost/test", skip_if_set = true }
+NEON_AUTH_JWKS_URL = { value = "https://auth.test/.well-known/jwks.json", skip_if_set = true }
+NEON_AUTH_ISSUER = { value = "https://auth.test", skip_if_set = true }
+GEMINI_API_KEY = { value = "test-gemini-key", skip_if_set = true }
+ALLOWED_ORIGINS = { value = "http://localhost:5173", skip_if_set = true }
